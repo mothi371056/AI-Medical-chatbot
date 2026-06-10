@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FastAPI Frontend Demo</title>
+</head>
+<body>
+  <h1>Frontend Connected to FastAPI</h1>
+  
+  <button onclick="fetchData()">Get Data from Backend</button>
+  
+  <p id="output">Click the button to fetch data</p>
+
+  <script>
+    async function fetchData() {
+      try {
+        const response = await fetch("http://127.0.0.1:8000/api/data");
+        const data = await response.json();
+        document.getElementById("output").innerText =
+          `Name: ${data.name}, Role: ${data.role}, Status: ${data.status}`;
+      } catch (error) {
+        document.getElementById("output").innerText = "Error: " + error;
+      }
+    }
+  </script>
+</body>
+</html>
